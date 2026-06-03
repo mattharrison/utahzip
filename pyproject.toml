@@ -1,0 +1,24 @@
+[project]
+name = "utahzip"
+version = "0.1.0"
+description = "Utah ZIP code lookup library for city, state, and county metadata"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+utahzip = "utahzip.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.155.1",
+    "prek>=0.4.3",
+    "pytest>=9.0.3",
+    "ruff>=0.15.15",
+    "ty>=0.0.42",
+    "wily>=1.25.0",
+]

@@ -1,0 +1,52 @@
+# Utah ZIP Library Implementation Tasks
+
+- [x] UZ-001: Resolve PRD open questions before implementation, including not-found behavior, public county naming, city annotation handling, CLI scope for the first release, and ambiguity behavior.
+- [x] UZ-002: Document five implementation approaches in the implementation notes, sort them by expected effectiveness, and record the selected approach before writing code.
+- [x] UZ-003: Inspect the current package layout and decide the module boundaries for models, normalization, lookup indexes, generated data, source ingestion, and optional CLI code.
+- [x] UZ-004: Add development dependencies with `uv add --dev` as needed for `pytest`, `hypothesis`, `ruff`, `ty`, `prek`, and `wily`; do not edit `pyproject.toml` directly.
+- [x] UZ-005: Create the initial test layout, including `tests/conftest.py` for shared fixtures and realistic sample source rows.
+- [x] UZ-006: Write failing tests for the public `ZipCodeRecord` data model, including immutability, field names, type expectations, and JSON-friendly values.
+- [x] UZ-007: Implement `ZipCodeRecord` with type hints, numpy-style docstring, and doctest examples.
+- [x] UZ-008: Run the focused model tests with `uv run pytest` and fix implementation only after confirming the expected failures.
+- [x] UZ-009: Write failing tests for ZIP normalization, including whitespace, integer-like values, ZIP+4, empty values, too-short values, too-long values, and non-numeric values.
+- [x] UZ-010: Implement ZIP normalization with clear invalid-format behavior and no excessive casting.
+- [x] UZ-011: Run the focused ZIP normalization tests with `uv run pytest`; if a test fails unexpectedly, rerun with `uv run pytest --last-failed`.
+- [x] UZ-012: Write failing parser tests using a small HTML fixture that mirrors the Utah.gov county-heading and ZIP/city-row structure.
+- [x] UZ-013: Implement the source parser that extracts county, ZIP code, and city rows from the Utah.gov HTML.
+- [x] UZ-014: Write failing parser tests for duplicate identical rows and rows where the same ZIP appears with different city or county values.
+- [x] UZ-015: Implement duplicate detection, deterministic deduplication, and ambiguity reporting in the parser or generation layer.
+- [x] UZ-016: Run parser and ingestion tests with `uv run pytest`; rerun last failures first when needed.
+- [x] UZ-017: Write failing tests for generated-data invariants: five-digit ZIPs, state `UT`, non-empty city, county ending in `County`, source metadata, sorted output, and deterministic regeneration.
+- [x] UZ-018: Implement the data generation script or module that fetches the Utah.gov page, parses it, normalizes records, records source URL and generation date, and writes committed package data.
+- [x] UZ-019: Add logging to the data generation path and ensure exceptions propagate after useful context is logged.
+- [x] UZ-020: Generate the static Utah ZIP data from <https://secure.utah.gov/datarequest/zipcodes.html> and commit the generated package data file.
+- [x] UZ-021: Run generated-data invariant tests with `uv run pytest` and fix the generator or parser until the static data passes.
+- [x] UZ-022: Write failing tests for `get_by_zip`, including successful lookup, unknown Utah-format ZIP, invalid format, ZIP+4 lookup, whitespace normalization, and representative ZIPs from multiple Utah counties.
+- [x] UZ-023: Implement `get_by_zip` using in-memory indexes built from the generated static data.
+- [x] UZ-024: Write failing tests for `get_all_by_zip` or equivalent multi-result API for ambiguous ZIP handling.
+- [x] UZ-025: Implement the multi-result ZIP API and document when callers should use it instead of the single-record lookup.
+- [x] UZ-026: Write failing tests for `is_utah_zip`, including valid known ZIPs, unknown ZIPs, invalid formats, and ZIP+4 inputs.
+- [x] UZ-027: Implement `is_utah_zip` using the shared normalization and lookup index.
+- [x] UZ-028: Run focused ZIP lookup tests with `uv run pytest`; rerun last failures first when needed.
+- [x] UZ-029: Write failing tests for county lookup with exact names, names without `County`, mixed casing, unknown counties, and stable sorted results.
+- [x] UZ-030: Implement `get_by_county` and `list_counties` using normalized county indexes.
+- [x] UZ-031: Run focused county lookup tests with `uv run pytest`; rerun last failures first when needed.
+- [x] UZ-032: Write failing tests for city lookup with exact names, mixed casing, unknown cities, source city annotations, and multiple ZIPs for one city.
+- [x] UZ-033: Implement `get_by_city` using normalized city indexes while preserving source city values in returned records.
+- [x] UZ-034: Run focused city lookup tests with `uv run pytest`; rerun last failures first when needed.
+- [x] UZ-035: Write failing tests for public package exports from `utahzip.__init__`, including the documented import examples from the PRD.
+- [x] UZ-036: Update package exports to expose only the intended public API and keep `py.typed` in place.
+- [x] UZ-037: Run the full test suite with `uv run pytest`.
+- [x] UZ-038: If the CLI is included in the first release, write failing CLI tests for `lookup`, `county`, `city`, `refresh-data`, invalid input, and `--verbose` logging.
+- [x] UZ-039: If the CLI is included in the first release, implement the CLI without print-based debugging and with useful structured output for shell users.
+- [x] UZ-040: Run CLI-focused tests with `uv run pytest`; rerun last failures first when needed.
+- [x] UZ-041: Add doctests to newly created public functions and classes, then run doctest-capable pytest checks if configured.
+- [x] UZ-042: Run `uv run ruff check .` and fix lint issues.
+- [x] UZ-043: Run `uv run ruff format .` and review the resulting diff.
+- [x] UZ-044: Run `uv run ty check` or the repo's agreed type-check command and fix type issues without unnecessary casts.
+- [x] UZ-045: Run `uv run prek run --all-files` if `prek` is configured; otherwise record that it is not configured yet.
+- [x] UZ-046: Run `uv run wily` or the repo's agreed complexity check if configured; otherwise record that it is not configured yet.
+- [x] UZ-047: Build the package with `uv build` and fix packaging issues.
+- [x] UZ-048: Update `README.md` with installation instructions, ZIP lookup examples, county lookup examples, ZIP+4 normalization, not-found behavior, data source attribution, data refresh instructions, testing commands, and the address-validation disclaimer.
+- [x] UZ-049: Verify README code snippets against the implemented API with tests or doctests.
+- [x] UZ-050: Perform a final full verification pass: `uv run pytest`, `uv run ruff check .`, type checking, and `uv build`.
