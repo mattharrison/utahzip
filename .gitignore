@@ -5,12 +5,36 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ty/
+.hypothesis/
+.coverage
+htmlcov/
 
 # Editor lock files
 .#*
 
 # Virtual environments
 .venv
+.venv/
+venv/
 
 # Local metric caches
 .wily/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Local/system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
