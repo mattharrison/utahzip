@@ -21,6 +21,7 @@ def test_get_by_zip_returns_record_for_known_zip() -> None:
     [
         (" 84043 ", "Lehi", "Utah County"),
         ("84532", "Moab", "Grand County"),
+        ("84010-2002", "Bountiful", "Davis County"),
         ("84770-1234", "Saint George", "Washington County"),
     ],
 )
